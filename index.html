@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live weather dashboard with city search and a five-day forecast.">
+  <title>Skycast — Live Weather</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Skycast home"><span class="brand-mark">✦</span> skycast</a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+        <h1>Forecast your <span>day.</span></h1>
+        <p class="subtitle">Real-time conditions and a five-day outlook, wherever you are.</p>
+      </div>
+      <form id="searchForm" class="search-form" novalidate>
+        <label class="sr-only" for="cityInput">Search city</label>
+        <span class="search-icon">⌕</span>
+        <input id="cityInput" name="city" type="search" placeholder="Search a city..." value="Chennai" autocomplete="off" maxlength="80">
+        <button id="searchButton" type="submit">Search <span>↗</span></button>
+      </form>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Loading weather…</p>
+    <section id="currentWeather" class="current-card" aria-label="Current weather"></section>
+
+    <section class="forecast-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE NEXT FEW DAYS</p><h2>5-day forecast</h2></div>
+        <span class="forecast-caption">Daily high &amp; low</span>
+      </div>
+      <div id="forecastGrid" class="forecast-grid" aria-live="polite"></div>
+    </section>
+
+    <footer>Weather data by Open-Meteo · Free weather API · No API key required</footer>
+  </main>
+</body>
+</html>
